@@ -5,7 +5,7 @@ const TaskList = ({ tasks, onToggle, onDelete }) => {
   if (!Array.isArray(tasks) || tasks.length === 0) {
       return (
         <div className="text-center py-10 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
-          <p className="text-gray-500 font-medium">No tasks found. Relax, or add a new one above!</p>
+          <p className="text-gray-500 font-medium">No tasks found. Add a new one above!</p>
         </div>
       );
     }
@@ -13,7 +13,7 @@ const TaskList = ({ tasks, onToggle, onDelete }) => {
   if (tasks.length === 0) {
     return (
       <div className="text-center py-10 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
-        <p className="text-gray-500 font-medium">No tasks found. Relax, or add a new one above!</p>
+        <p className="text-gray-500 font-medium">No tasks found.Add a new one above!</p>
       </div>
     );
   }

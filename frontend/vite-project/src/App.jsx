@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import TaskList from './components/TaskList';
 import TaskForm from './components/TaskForm';
 import axiosClient from './api/axiosClient';
+import Beams from './components/Beams';
 
 const App = () => {
   const fetchTasks = async () => {
@@ -23,8 +24,6 @@ const App = () => {
   useEffect(() => {
     fetchTasks();
   }, []);
-
-
 
   const handleAddTask = async (taskData) => {
     try {
@@ -60,10 +59,24 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
+      
+      <div className="fixed inset-0 w-full h-full -z-10">
+        <Beams
+          beamWidth={2}
+          beamHeight={15}
+          beamNumber={12}
+          lightColor="#ffffff"
+          speed={2}
+          noiseIntensity={1.75}
+          scale={0.2}
+          rotation={0}
+        />
+      </div>
+      
       <div className="max-w-2xl mx-auto">
         <header className="mb-8 text-center sm:text-left">
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight ">Task Manager Workspace</h1>
+          <h1 className="text-3xl font-extrabold text-white tracking-tight ">Task Manager Workspace</h1>
         </header>
         
         <TaskForm onAdd={handleAddTask} />
